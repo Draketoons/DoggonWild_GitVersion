@@ -130,7 +130,7 @@ public class Metronome : MonoBehaviour
             player1.NoteWrong();
         }
         
-        if (playerIndex == 2 && player1.noteAttempted == false)
+        if (playerIndex == 2 && player2.noteAttempted == false)
         {
             player2.NoteWrong();
         }
