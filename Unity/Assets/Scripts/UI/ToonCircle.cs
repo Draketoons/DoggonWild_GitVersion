@@ -9,6 +9,13 @@ public class ToonCircle : MonoBehaviour
     [SerializeField] private GameObject circle;
     [SerializeField] private Image blackScreen;
 
+    public PauseWidget pauseWidget;
+
+    private void Start()
+    {
+        pauseWidget = FindAnyObjectByType<PauseWidget>();
+    }
+
     public void StartCircleTween(Vector3 screenLocation, float endScale)
     {
         StartCoroutine(CircleTweenSequence(screenLocation, endScale));
@@ -16,6 +23,8 @@ public class ToonCircle : MonoBehaviour
 
     public IEnumerator CircleTweenSequence(Vector3 screenLocation, float endScale)
     {
+        if (pauseWidget)
+            pauseWidget.OnDisable();
         circle.SetActive(true);
         circle.transform.DOScale(endScale, tweenLength);
         circle.transform.DOMove(screenLocation, tweenLength);

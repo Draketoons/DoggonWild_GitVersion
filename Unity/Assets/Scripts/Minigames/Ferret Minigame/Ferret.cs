@@ -6,8 +6,11 @@ public class Ferret : MonoBehaviour
     public float attentionLevel;
     public bool canMove;
     [SerializeField] private float attentionChangeRate;
+    [SerializeField] private float favToyChangeRate;
     [SerializeField] private float speed;
     [SerializeField] FerretMGController winningPlayer;
+    [SerializeField] private Toy currentFavoriteToy;
+    [SerializeField] private Toy[] toys;
 
     private FerretMinigame FerretMGManager;
     private FerretMGController[] players;
@@ -60,6 +63,16 @@ public class Ferret : MonoBehaviour
 
         if (!canMove)
             animator.SetBool("IsWalking", false);
+    }
+
+    public IEnumerator ChangeFavoriteToy()
+    {
+        while (true)
+        {
+            currentFavoriteToy = toys[Random.Range(0, toys.Length)];
+            Debug.Log($"Ferret's favorite toy is now: {currentFavoriteToy.name}");
+            yield return new WaitForSeconds(favToyChangeRate);
+        }
     }
 
     public IEnumerator ChangeAttentionLevel()

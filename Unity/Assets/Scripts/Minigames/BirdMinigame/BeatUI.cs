@@ -44,4 +44,6 @@ public class BeatUI : MonoBehaviour
         playerController = player;
         playerController.currentBeat = this;
     }
+
+    
 }

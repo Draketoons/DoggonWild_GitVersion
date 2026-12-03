@@ -13,4 +13,5 @@ public interface IGameService
     void QuitGame();
     void RestartGame();
     void SetPostMinigameInfo(int playerIndex, string pet);
+    bool CheckIfPlayerWinsGame();
 }

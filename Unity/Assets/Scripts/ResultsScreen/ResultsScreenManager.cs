@@ -83,6 +83,11 @@ public class ResultsScreenManager : MonoBehaviour
     {
         if (allowInputs)
         {
+            if (ServiceLocator.GetService<IGameService>().CheckIfPlayerWinsGame())
+            {
+                ServiceLocator.GetService<ILevelLoadService>().InitializeWinScreen();
+            }
+
             ServiceLocator.GetService<ILevelLoadService>().InitializeHub();
         }
     }
@@ -121,6 +126,7 @@ public class ResultsScreenManager : MonoBehaviour
         allowInputs = true;
         startPrompt.SetText("Player 1 Press in on the Right Stick");
     }
+
     private void OnDestroy()
     {
         if (inputUser.valid)

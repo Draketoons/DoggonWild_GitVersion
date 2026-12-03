@@ -11,7 +11,10 @@ public class MinigameBase : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            EndMingame();
+        }
     }
 
     public virtual void StartMinigame()

@@ -15,14 +15,12 @@ public class DogMinigame : MinigameBase
     [SerializeField] private ScoreUI playerTwoScoreUI;
     [SerializeField] private ScoreUI TimerUI;
     [SerializeField] private bool PracticeMode;
-
-    private GameInstance gameInstance;
+    [SerializeField] private ToonCircle toonCircle;
 
     [SerializeField] private DogMGPlayerController[] players;
 
     private void Start()
     {
-        gameInstance = FindAnyObjectByType<GameInstance>();
         StartMinigame();
         TimerUI.UpdateScore(gameTimer);
 

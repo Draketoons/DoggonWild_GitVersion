@@ -15,12 +15,16 @@ public class SwipeTransition : MonoBehaviour
     [SerializeField] private Transform swipeTargetLeftPosition;
     [SerializeField] private bool startWithSwipeLeft;
 
+    PauseWidget pauseWidget;
+
     private void Start()
     {
         if (startWithSwipeLeft)
         {
             SwipeLeft();
         }
+
+        pauseWidget = FindAnyObjectByType<PauseWidget>();
     }
 
     public void SwipeRight()
@@ -43,9 +47,16 @@ public class SwipeTransition : MonoBehaviour
 
     public IEnumerator SwipeSequenceLeft(Vector3 newPosition)
     {
+
         swipeObject.gameObject.SetActive(true);
         swipeObject.transform.DOMove(newPosition, lerpLength);
         yield return new WaitForSeconds(lerpLength);
         swipeObject.gameObject.SetActive(false);
+
+        if (pauseWidget)
+        {
+            pauseWidget.BindInputActions();
+            pauseWidget.EnableInputActions();
+        }
     }
 }

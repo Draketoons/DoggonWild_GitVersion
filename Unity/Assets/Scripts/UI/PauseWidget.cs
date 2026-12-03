@@ -76,7 +76,7 @@ public class PauseWidget : MonoBehaviour
         Debug.Log($"Current Button: {button.name}");
     }
 
-    private void BindInputActions()
+    public void BindInputActions()
     {
         pauseAction.performed += context => TogglePause();
         upAction.performed += context => SetCurrentButton(mainMenuButton);
@@ -93,7 +93,7 @@ public class PauseWidget : MonoBehaviour
         currentButton.onClick.Invoke();
     }
 
-    void EnableInputActions()
+    public void EnableInputActions()
     {
         pauseAction.Enable();
         upAction.Enable();
@@ -147,7 +147,7 @@ public class PauseWidget : MonoBehaviour
         ServiceLocator.GetService<IGameService>().SetPauseGame(paused);
     }
 
-    private void OnDisable()
+    public void OnDisable()
     {
         if (this != Instance) { return; }
 

@@ -1,6 +1,6 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Users;
 using UnityEngine.UI;
 
 public class MainMenuWidget : MonoBehaviour
@@ -8,16 +8,14 @@ public class MainMenuWidget : MonoBehaviour
     [SerializeField] private Button startButton, quitButton;
     [SerializeField] private InputActionAsset playerControls;
     [SerializeField] private Image selectionImage;
+    [SerializeField] private ToonCircle toonCircle;
+    [SerializeField] private float startGameDelay;
 
     private Button currentButton;
 
     private InputAction leftAction;
     private InputAction rightAction;
     private InputAction selectAction;
-
-    private InputUser inputUser;
-
-    private GameInstance gameInstance;
 
     private void Awake()
     {
@@ -28,7 +26,7 @@ public class MainMenuWidget : MonoBehaviour
 
     private void Start()
     {
-        startButton.onClick.AddListener(() => ServiceLocator.GetService<ILevelLoadService>().InitializeHub());
+        startButton.onClick.AddListener(() => StartCoroutine(StartGameSequence(startGameDelay)));
         quitButton.onClick.AddListener(() => ServiceLocator.GetService<IGameService>().QuitGame());
 
         selectionImage.transform.position = startButton.transform.position;
@@ -77,5 +75,12 @@ public class MainMenuWidget : MonoBehaviour
         leftAction = playerControls.FindActionMap("Player").FindAction("Left");
         rightAction = playerControls.FindActionMap("Player").FindAction("Right");
         selectAction = playerControls.FindActionMap("Player").FindAction("Select");
+    }
+
+    private IEnumerator StartGameSequence(float startDelay)
+    {
+        toonCircle.StartCircleTween(new Vector3(Screen.width/2, Screen.height/2, 0), 0.0f);
+        yield return new WaitForSeconds(startDelay);
+        ServiceLocator.GetService<ILevelLoadService>().InitializeHub();
     }
 }

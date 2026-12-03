@@ -11,6 +11,7 @@ public class CatMinigame : MinigameBase
     [SerializeField] private CatMGPlayerController[] players;
     [SerializeField] private GameInstance gameInstance;
     [SerializeField] private bool practiceMode;
+    [SerializeField] private ToonCircle toonCircle;
 
     [Header("Minigame Stats")]
     public bool lookingBack;
@@ -66,6 +67,11 @@ public class CatMinigame : MinigameBase
             {
                 StartEndCatMinigame(player.GetIndex());
             }
+        }
+
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            EndMingame();
         }
     }
 
@@ -125,12 +131,13 @@ public class CatMinigame : MinigameBase
         {
             Debug.Log($"Player: {playerIndex + 1} won!");
             yield return new WaitForSeconds(endMinigameDelay);
+            toonCircle.StartCircleTween(new Vector3(Screen.width / 2, Screen.height / 2, 0), 0.0f);
+            yield return new WaitForSeconds(2.0f);
             if (!practiceMode)
-            {
-                
-            ServiceLocator.GetService<IGameService>().SetPostMinigameInfo(playerIndex, "Cat");
-            ServiceLocator.GetService<IGameService>().IncreaseStarCount(playerIndex);
-            ServiceLocator.GetService<ILevelLoadService>().InitializeResultsScreen();
+            { 
+                ServiceLocator.GetService<IGameService>().SetPostMinigameInfo(playerIndex, "Cat");
+                ServiceLocator.GetService<IGameService>().IncreaseStarCount(playerIndex);
+                ServiceLocator.GetService<ILevelLoadService>().InitializeResultsScreen();
             }
 
         }
@@ -146,9 +153,16 @@ public class CatMinigame : MinigameBase
         {
             string currentSceneName = SceneManager.GetActiveScene().name;
             ServiceLocator.GetService<ILevelLoadService>().InitializeMinigame(currentSceneName);
-
-
         }
+    }
+
+    public override void EndMingame()
+    {
+        base.EndMingame();
+
+        Debug.Log("Ending Minigame..");
+
+        StartEndCatMinigame(0);
     }
 
     public void StartEndCatMinigame(int playerIndex)

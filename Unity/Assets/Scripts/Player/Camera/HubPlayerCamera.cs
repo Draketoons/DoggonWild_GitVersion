@@ -28,18 +28,6 @@ public class HubPlayerCamera : MonoBehaviour
         Vector3 targetPosition = Vector3.Lerp(players[0].GetPlayerBody().transform.position, players[1].GetPlayerBody().transform.position, 0.5f);
 
         RepositionToLocation(targetPosition);
-
-        /*
-        if ((player1ScreenPosition.x > 0.5 + (cameraDeadZone.x * 0.1f / 2)) || (player1ScreenPosition.x < 0.5f - (cameraDeadZone.x * 0.1f / 2)) || (player1ScreenPosition.y > 0.5 + (cameraDeadZone.y * 0.1f / 2) || player1ScreenPosition.y < 0.5f - (cameraDeadZone.y * 0.1f / 2)))
-        {
-            movingCamera = true;
-        }
-
-        if (distanceFromPlayer <= cameraMinDistance)
-        {
-            movingCamera = false;
-        }
-        */
     }
 
     private void RepositionToLocation(Vector3 location)

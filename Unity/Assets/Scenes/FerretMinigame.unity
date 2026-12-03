@@ -250,8 +250,11 @@ MonoBehaviour:
   attentionLevel: 0
   canMove: 0
   attentionChangeRate: 3
+  favToyChangeRate: 0
   speed: 0
   winningPlayer: {fileID: 0}
+  currentFavoriteToy: {fileID: 0}
+  toys: []
 --- !u!1 &434086338
 GameObject:
   m_ObjectHideFlags: 0
@@ -682,6 +685,10 @@ PrefabInstance:
     - target: {fileID: 4487641491399336320, guid: 53ba768dc7af571499de7fa27d3dd473, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6366478863530987995, guid: 53ba768dc7af571499de7fa27d3dd473, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8026700251130424533, guid: 53ba768dc7af571499de7fa27d3dd473, type: 3}
       propertyPath: m_Pivot.x

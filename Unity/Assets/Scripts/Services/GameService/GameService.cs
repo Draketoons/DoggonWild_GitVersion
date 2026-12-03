@@ -8,6 +8,16 @@ public class GameService : IGameService
     public int winningPlayerIndex { get; private set; }
     public string minigamePlayed { get; private set; }
 
+    public bool CheckIfPlayerWinsGame()
+    {
+        if (playerOneStarCount >= 3 || playerTwoStarCount >= 3)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
     public void IncreaseStarCount(int playerIndex)
     {
         if (playerIndex == 0)

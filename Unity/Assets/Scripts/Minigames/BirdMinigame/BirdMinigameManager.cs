@@ -142,7 +142,7 @@ public class BirdMinigameManager : MinigameBase
 
     IEnumerator StartMinigameCoroutine()
     {
-        yield return new WaitForSeconds(4);
+        yield return new WaitForSeconds(1);
         metronome.SetIsRunning(true);
     }
 
